@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="株式会社ビックメイツ ロゴマーク">
+  <defs>
+    <linearGradient id="bm-green-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#356B25"/>
+      <stop offset="100%" stop-color="#234D1E"/>
+    </linearGradient>
+    <linearGradient id="bm-green-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#76B041"/>
+      <stop offset="100%" stop-color="#48822E"/>
+    </linearGradient>
+  </defs>
+  <!-- Stylized dynamic slanted B matching reference -->
+  <path d="M16 10 L39 10 C48.5 10 53.5 14.8 52 22.5 C51 27.6 47.4 30.6 43.2 31.8 C48.8 33.2 51.8 37.6 50.4 44.2 C48.6 52.6 41.6 56 31.2 56 L8 56 L16 10 Z M26.2 27.5 L34.6 27.5 C38.4 27.5 40.6 25.6 41.2 22.6 C41.7 19.8 39.8 18.2 36.2 18.2 L27.9 18.2 L26.2 27.5 Z M22.5 47.6 L32.2 47.6 C36.6 47.6 39.2 45.6 39.9 42.1 C40.5 38.9 38.4 36.8 34.1 36.8 L24.5 36.8 L22.5 47.6 Z" fill="url(#bm-green-dark)"/>
+  <!-- Fresh leaf-green dynamic inner stroke highlight -->
+  <path d="M16 10 L27 10 L18.5 56 L8 56 Z" fill="url(#bm-green-light)"/>
+  <path d="M13 10 C19 10 23.5 14 22.5 20 L15.5 20 L16 10 Z" fill="#89C050" opacity="0.55"/>
+</svg>

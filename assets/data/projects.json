@@ -1,0 +1,26 @@
+[
+  {
+    "id": "prj-001",
+    "title": "キビタン号の取り組み",
+    "date": "",
+    "category": "移動販売",
+    "summary": "県産品の販路拡大と福島の魅力発信。",
+    "details": "福島県産品を販売する移動販売の取り組みです。公式サイトでは2013年度からの運営実績が紹介されています。 掲載写真はイメージです。",
+    "image": "assets/images/projects/project-mobile-truck.webp",
+    "imageAlt": "移動販売車による青果販売のイメージ写真（仮画像）",
+    "isPlaceholderImage": true,
+    "published": true
+  },
+  {
+    "id": "prj-002",
+    "title": "ふくしまマルシェ",
+    "date": "",
+    "category": "マルシェ・イベント",
+    "summary": "福島県産の季節の野菜・果物などを販売。",
+    "details": "公式サイトでは首都圏や福島県内での販売会が紹介されています。 掲載写真はイメージです。",
+    "image": "assets/images/projects/project-marche.webp",
+    "imageAlt": "ふくしまマルシェでの青果販売のイメージ写真（仮画像）",
+    "isPlaceholderImage": true,
+    "published": true
+  }
+]

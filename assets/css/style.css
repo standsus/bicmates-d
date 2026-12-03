@@ -1,0 +1,1027 @@
+/* ==========================================================================
+   style.css - 全体デザイントークン・ヘッダー・トップページ・フッター
+   ========================================================================== */
+
+:root {
+  /* カラーパレット（一括変更用カスタムプロパティ） */
+  --color-main: #356B25;
+  --color-dark: #234D1E;
+  --color-deep: #173D27;
+  --color-light: #EAF2E5;
+  --color-bg: #FFFFFF;
+  --color-section-bg: #F6F8F3;
+  --color-text: #17231D;
+  --color-text-sub: #555555;
+  --color-border: #DDDDDD;
+  --color-border-light: #E6EAE3;
+  --color-white: #FFFFFF;
+
+  /* フォントファミリー */
+  --font-serif: "Noto Serif JP", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", serif;
+  --font-sans: "Noto Sans JP", "Yu Gothic", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+  --font-en: "Montserrat", "Noto Sans JP", sans-serif;
+
+  /* レイアウト・寸法 */
+  --container-max: 1160px;
+  --container-padding: 32px;
+  --header-height: 74px;
+  --slant-business: 60px;
+  --slant-about: 78px;
+  --slant-project: 52px;
+  --slant-gap: 9px;
+
+  /* シャドウ */
+  --shadow-card: 0 8px 28px rgba(23, 35, 29, 0.09);
+  --shadow-header: 0 2px 14px rgba(23, 35, 29, 0.06);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container-max) + var(--container-padding) * 2);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--container-padding);
+  padding-right: var(--container-padding);
+}
+
+/* ==========================================================================
+   ヘッダー（固定・コンパクト）
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--color-white);
+  height: var(--header-height);
+  border-bottom: 1px solid rgba(23, 35, 29, 0.06);
+  transition: box-shadow 0.25s ease;
+}
+
+.site-header.is-scrolled {
+  box-shadow: var(--shadow-header);
+}
+
+.site-header__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.site-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+  transition: opacity 0.2s ease;
+}
+
+.site-logo:hover {
+  opacity: 0.85;
+}
+
+.site-logo__mark {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+}
+
+.site-logo__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.site-logo__jp {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  color: var(--color-text);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.site-logo__prefix {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.site-logo__name {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.site-logo__en {
+  font-family: var(--font-en);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #3A4840;
+  margin-top: 2px;
+}
+
+/* グローバルナビゲーション */
+.global-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.global-nav__list {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.global-nav__link {
+  position: relative;
+  display: inline-block;
+  padding: 6px 2px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text);
+  transition: color 0.2s ease;
+}
+
+.global-nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-main);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s ease;
+}
+
+.global-nav__link:hover,
+.global-nav__link[aria-current="page"] {
+  color: var(--color-main);
+}
+
+.global-nav__link:hover::after,
+.global-nav__link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* ハンバーガーボタン（PC非表示） */
+.nav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  border-radius: 4px;
+  z-index: 1100;
+}
+
+.nav-toggle__line {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: var(--color-text);
+  border-radius: 2px;
+  transition: transform 0.28s ease, opacity 0.2s ease;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__line:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__line:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__line:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* モバイルドロワーナビ */
+.mobile-nav {
+  display: none;
+}
+
+/* ==========================================================================
+   トップページ 1. メインビジュアル（ヒーロー）
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: 550px;
+  background-color: #F4F7F4;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+/* 左側の文字視認性確保用グラデーション */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 255, 255, 0.86) 33%,
+    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0) 64%
+  );
+  pointer-events: none;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 2;
+  padding-top: 72px;
+  padding-bottom: 118px;
+}
+
+.hero__content {
+  max-width: 560px;
+}
+
+.hero__sub {
+  display: block;
+  font-family: var(--font-en);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--color-main);
+  margin-bottom: 18px;
+}
+
+.hero__title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.125rem, 3.6vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--color-text);
+  letter-spacing: 0.03em;
+}
+
+.hero__lead {
+  margin-top: 26px;
+  font-size: 0.9375rem;
+  line-height: 1.92;
+  color: #2C3831;
+  font-weight: 400;
+}
+
+.hero__actions {
+  margin-top: 32px;
+}
+
+.hero__btn {
+  min-width: 230px;
+}
+
+/* ==========================================================================
+   トップページ 2. クイックアクセスメニュー
+   ========================================================================== */
+.quick-access {
+  position: relative;
+  z-index: 10;
+  margin-top: -54px;
+  margin-bottom: 24px;
+}
+
+.quick-access__bar {
+  background-color: var(--color-white);
+  border-radius: 7px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(23, 35, 29, 0.06);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.quick-access__item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 25px 28px;
+  position: relative;
+  transition: background-color 0.25s ease;
+}
+
+.quick-access__item:first-child {
+  border-radius: 7px 0 0 7px;
+}
+
+.quick-access__item:last-child {
+  border-radius: 0 7px 7px 0;
+}
+
+.quick-access__item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 20%;
+  right: 0;
+  height: 60%;
+  width: 1px;
+  background-color: #E2E6E0;
+}
+
+.quick-access__item:hover {
+  background-color: #F8FBF6;
+}
+
+.quick-access__icon {
+  width: 40px;
+  height: 40px;
+  color: var(--color-main);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quick-access__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.quick-access__title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.35;
+}
+
+.quick-access__desc {
+  font-size: 0.75rem;
+  color: var(--color-text-sub);
+  line-height: 1.45;
+}
+
+.quick-access__arrow {
+  margin-left: auto;
+  color: #4D5E52;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.quick-access__item:hover .quick-access__arrow {
+  transform: translateX(4px);
+  color: var(--color-main);
+}
+
+/* ==========================================================================
+   トップページ 3. 事業紹介（斜め3連平行四辺形カード）
+   ========================================================================== */
+.home-business {
+  padding: 76px 0 92px;
+  background-color: var(--color-bg);
+}
+
+.home-business__layout {
+  display: flex;
+  align-items: stretch;
+  gap: 28px;
+}
+
+.home-business__intro {
+  width: 224px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+
+.home-business__action {
+  margin-top: 28px;
+}
+
+.home-business__cards {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  height: 326px;
+}
+
+.business-slant-card {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: block;
+  overflow: hidden;
+  background-color: var(--color-deep);
+  clip-path: polygon(var(--slant-business) 0, 100% 0, calc(100% - var(--slant-business)) 100%, 0 100%);
+  isolation: isolate;
+}
+
+.business-slant-card + .business-slant-card {
+  margin-left: calc(var(--slant-business) * -1 + var(--slant-gap));
+}
+
+.business-slant-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+.business-slant-card:hover .business-slant-card__img,
+.business-slant-card:focus-visible .business-slant-card__img {
+  transform: scale(1.06);
+}
+
+/* 下部の濃い緑グラデーションオーバーレイ */
+.business-slant-card__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    rgba(16, 46, 28, 0.94) 0%,
+    rgba(23, 61, 39, 0.84) 36%,
+    rgba(23, 61, 39, 0.38) 58%,
+    rgba(23, 61, 39, 0.04) 80%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.business-slant-card__content {
+  position: absolute;
+  left: 24px;
+  right: calc(var(--slant-business) + 52px);
+  bottom: 22px;
+  z-index: 2;
+  color: var(--color-white);
+}
+
+.business-slant-card__num {
+  display: block;
+  font-family: var(--font-en);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.96);
+  margin-bottom: 6px;
+}
+
+.business-slant-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-white);
+  margin-bottom: 8px;
+  letter-spacing: 0.03em;
+}
+
+.business-slant-card__desc {
+  font-size: 0.78125rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.business-slant-card__circle {
+  position: absolute;
+  right: calc(var(--slant-business) + 14px);
+  bottom: 22px;
+  z-index: 3;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  color: var(--color-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.business-slant-card:hover .business-slant-card__circle,
+.business-slant-card:focus-visible .business-slant-card__circle {
+  background-color: var(--color-main);
+  border-color: var(--color-main);
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   トップページ 4. 私たちについて（左斜め風景写真＋中央＋右設立年＆福島シルエット）
+   ========================================================================== */
+.home-about {
+  position: relative;
+  background-color: var(--color-section-bg);
+  overflow: hidden;
+}
+
+.home-about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 44%) minmax(0, 56%);
+  min-height: 332px;
+}
+
+.home-about__media {
+  position: relative;
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant-about)) 100%, 0 100%);
+}
+
+.home-about__img {
+  width: 100%;
+  height: 100%;
+  min-height: 332px;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-about:hover .home-about__img {
+  transform: scale(1.03);
+}
+
+.home-about__body-wrap {
+  display: flex;
+  align-items: center;
+  padding: 46px var(--container-padding) 46px 24px;
+}
+
+.home-about__body {
+  width: 100%;
+  max-width: 680px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+  align-items: center;
+}
+
+.home-about__text-col {
+  padding-right: 32px;
+}
+
+.home-about__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.2vw, 1.9375rem);
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--color-text);
+}
+
+.home-about__lead {
+  margin-top: 16px;
+  font-size: 0.875rem;
+  line-height: 1.85;
+  color: var(--color-text-sub);
+}
+
+.home-about__action {
+  margin-top: 24px;
+}
+
+.home-about__stat-col {
+  position: relative;
+  padding-left: 34px;
+  border-left: 1px solid #DDE3DA;
+  isolation: isolate;
+}
+
+.home-about__silhouette {
+  position: absolute;
+  right: -12px;
+  bottom: -14px;
+  width: 148px;
+  height: auto;
+  z-index: -1;
+  opacity: 0.82;
+  pointer-events: none;
+}
+
+.home-about__stat-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 4px;
+}
+
+.home-about__year {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  color: var(--color-main);
+  font-family: var(--font-serif);
+  line-height: 1.05;
+}
+
+.home-about__year-num {
+  font-size: clamp(2.85rem, 4vw, 3.625rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.home-about__year-unit {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.home-about__divider {
+  width: 36px;
+  height: 2px;
+  background-color: #6B7B6F;
+  margin: 16px 0;
+}
+
+.home-about__message {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.8;
+  color: var(--color-text);
+}
+
+/* ==========================================================================
+   トップページ 5. 活動・実績（左見出し＋右斜め2連写真）
+   ========================================================================== */
+.home-projects {
+  padding: 86px 0 72px;
+  background-color: var(--color-bg);
+}
+
+.home-projects__layout {
+  display: flex;
+  align-items: stretch;
+  gap: 28px;
+}
+
+.home-projects__intro {
+  width: 224px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+
+.home-projects__action {
+  margin-top: 28px;
+}
+
+.home-projects__gallery {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  height: 272px;
+}
+
+.project-slant-photo {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: block;
+  overflow: hidden;
+  background-color: var(--color-section-bg);
+}
+
+.project-slant-photo--first {
+  clip-path: polygon(var(--slant-project) 0, 100% 0, calc(100% - var(--slant-project)) 100%, 0 100%);
+}
+
+.project-slant-photo--second {
+  margin-left: calc(var(--slant-project) * -1 + var(--slant-gap));
+  clip-path: polygon(var(--slant-project) 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.project-slant-photo__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-slant-photo:hover .project-slant-photo__img,
+.project-slant-photo:focus-visible .project-slant-photo__img {
+  transform: scale(1.06);
+}
+
+.project-slant-photo__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 36px 22px 14px 30px;
+  background: linear-gradient(to top, rgba(23, 35, 29, 0.72) 0%, rgba(23, 35, 29, 0) 100%);
+  color: var(--color-white);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.project-slant-photo:hover .project-slant-photo__caption,
+.project-slant-photo:focus-visible .project-slant-photo__caption {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   トップページ 6. お知らせ（NEWS）
+   ========================================================================== */
+.home-news {
+  padding: 52px 0 82px;
+  background-color: var(--color-bg);
+}
+
+.home-news__layout {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.home-news__heading {
+  width: 188px;
+  flex-shrink: 0;
+}
+
+.home-news__list-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.news-list__item {
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.news-list__item:first-child {
+  border-top: 1px solid var(--color-border-light);
+}
+
+.news-list__link {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 15px 6px;
+  transition: background-color 0.2s ease;
+}
+
+.news-list__link:hover {
+  background-color: #F9FBF8;
+}
+
+.news-list__date {
+  font-family: var(--font-en);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-main);
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+  min-width: 88px;
+}
+
+.news-list__title {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text);
+  line-height: 1.55;
+  flex: 1;
+  min-width: 0;
+}
+
+.news-list__arrow {
+  color: #6B7870;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.news-list__link:hover .news-list__arrow {
+  transform: translateX(4px);
+  color: var(--color-main);
+}
+
+.home-news__action {
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   共通 お問い合わせエリア（CTAバナー）
+   ========================================================================== */
+.contact-cta {
+  position: relative;
+  background-color: var(--color-deep);
+  overflow: hidden;
+  padding: 58px 0;
+  color: var(--color-white);
+}
+
+.contact-cta__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.contact-cta__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.contact-cta__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(24, 62, 28, 0.78) 0%,
+    rgba(30, 74, 33, 0.68) 48%,
+    rgba(18, 49, 25, 0.84) 100%
+  );
+}
+
+.contact-cta__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.contact-cta__copy {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.05vw, 1.625rem);
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: 0.04em;
+  color: var(--color-white);
+}
+
+.contact-cta__btn-wrap {
+  flex-shrink: 0;
+}
+
+.contact-cta__tel-wrap {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contact-cta__tel {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-en);
+  font-size: clamp(1.375rem, 2vw, 1.6875rem);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--color-white);
+  line-height: 1.2;
+  transition: opacity 0.2s ease;
+}
+
+.contact-cta__tel:hover {
+  opacity: 0.85;
+}
+
+.contact-cta__hours {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.9);
+  padding-left: 2px;
+}
+
+/* ==========================================================================
+   共通 フッター
+   ========================================================================== */
+.site-footer {
+  background-color: var(--color-deep);
+  color: rgba(255, 255, 255, 0.88);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.site-footer__main {
+  padding: 52px 0 42px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.site-footer__brand {
+  max-width: 300px;
+}
+
+.site-footer__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.site-footer__logo-mark {
+  width: 36px;
+  height: 36px;
+  background-color: var(--color-white);
+  border-radius: 6px;
+  padding: 4px;
+}
+
+.site-footer__logo-jp {
+  display: block;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--color-white);
+  line-height: 1.3;
+}
+
+.site-footer__logo-en {
+  display: block;
+  font-family: var(--font-en);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.site-footer__tagline {
+  font-size: 0.8125rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.site-footer__nav-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px 48px;
+}
+
+.site-footer__nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.site-footer__link {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.85);
+  transition: color 0.2s ease;
+}
+
+.site-footer__link:hover {
+  color: #B9E2A6;
+}
+
+.site-footer__top-col {
+  flex-shrink: 0;
+}
+
+.site-footer__bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 20px 0;
+}
+
+.site-footer__bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.site-footer__legal {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.site-footer__legal a:hover {
+  color: var(--color-white);
+  text-decoration: underline;
+}

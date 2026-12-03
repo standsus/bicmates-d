@@ -1,0 +1,19 @@
+{
+  "siteName": "株式会社ビックメイツ",
+  "siteNameEn": "BIC MATES Co.,Ltd.",
+  "publicUrl": "",
+  "isProduction": false,
+  "phone": "024-983-4742",
+  "businessHours": "平日 9:00〜18:00",
+  "contact": {
+    "provider": "unconfigured",
+    "endpoint": "",
+    "enabled": false,
+    "statusMessage": "入力内容をメールアプリで開けます。Webからの直接送信は未設定です。"
+  },
+  "sns": {
+    "instagram": "",
+    "facebook": "",
+    "x": ""
+  }
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  正式公開用テンプレート：
+  https://bicmates.com の部分を正式な公開ドメイン（HTTPS）へ一括置換してからご利用ください。
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://bicmates.com/</loc></url>
+  <url><loc>https://bicmates.com/about.html</loc></url>
+  <url><loc>https://bicmates.com/business.html</loc></url>
+  <url><loc>https://bicmates.com/projects.html</loc></url>
+  <url><loc>https://bicmates.com/schedule.html</loc></url>
+  <url><loc>https://bicmates.com/company.html</loc></url>
+  <url><loc>https://bicmates.com/news.html</loc></url>
+  <url><loc>https://bicmates.com/contact.html</loc></url>
+  <url><loc>https://bicmates.com/privacy.html</loc></url>
+</urlset>

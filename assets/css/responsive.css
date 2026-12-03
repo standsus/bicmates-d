@@ -1,0 +1,584 @@
+/* ==========================================================================
+   responsive.css - レスポンシブデザイン（1440px〜375px全幅対応）
+   ========================================================================== */
+
+/* ノートPC・中型デスクトップ（〜1200px） */
+@media (max-width: 1200px) {
+  :root {
+    --container-padding: 24px;
+    --slant-business: 44px;
+    --slant-about: 58px;
+    --slant-project: 40px;
+  }
+
+  .global-nav {
+    gap: 18px;
+  }
+
+  .global-nav__list {
+    gap: 18px;
+  }
+
+  .home-business__intro,
+  .home-projects__intro {
+    width: 196px;
+  }
+
+  .home-business__cards {
+    height: 304px;
+  }
+
+  .business-slant-card__content {
+    left: 20px;
+    right: 42px;
+  }
+
+  .business-slant-card__title {
+    font-size: 1.125rem;
+  }
+
+  .home-about__body {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  }
+
+  .home-about__text-col {
+    padding-right: 22px;
+  }
+
+  .home-about__stat-col {
+    padding-left: 24px;
+  }
+}
+
+/* タブレット横・小型ノート（〜1024px） */
+@media (max-width: 1024px) {
+  /* ハンバーガーメニュー切り替え */
+  .global-nav {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .mobile-nav {
+    display: block;
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 990;
+    background-color: rgba(255, 255, 255, 0.98);
+    padding: 28px 24px 40px;
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+  }
+
+  .mobile-nav.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .mobile-nav__list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--color-border-light);
+    margin-bottom: 24px;
+  }
+
+  .mobile-nav__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 4px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--color-border-light);
+    color: var(--color-text);
+  }
+
+  .mobile-nav__link[aria-current="page"] {
+    color: var(--color-main);
+  }
+
+  .mobile-nav__cta {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .mobile-nav__cta .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .mobile-nav__tel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    background-color: var(--color-section-bg);
+    border-radius: 4px;
+    font-family: var(--font-en);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--color-main);
+  }
+
+  /* ヒーロー */
+  .hero {
+    min-height: 490px;
+  }
+
+  .hero__overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(255, 255, 255, 0.88) 44%,
+      rgba(255, 255, 255, 0.32) 66%,
+      rgba(255, 255, 255, 0.04) 84%
+    );
+  }
+
+  /* クイックアクセス */
+  .quick-access__item {
+    padding: 20px 16px;
+    gap: 12px;
+  }
+
+  /* 事業紹介 */
+  .home-business__layout,
+  .home-projects__layout {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .home-business__intro,
+  .home-projects__intro {
+    width: 100%;
+  }
+
+  .home-business__action,
+  .home-projects__action {
+    margin-top: 20px;
+  }
+
+  .home-business__cards {
+    height: 310px;
+  }
+
+  /* 私たちについて */
+  .home-about__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-about__media {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 36px), 0 100%);
+    height: 300px;
+  }
+
+  .home-about__img {
+    min-height: 300px;
+  }
+
+  .home-about__body-wrap {
+    padding: 36px var(--container-padding) 52px;
+  }
+
+  .home-about__body {
+    max-width: none;
+  }
+
+  /* お知らせ */
+  .home-news__layout {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .home-news__heading {
+    width: 100%;
+  }
+
+  .home-news__action {
+    align-self: flex-start;
+  }
+
+  /* お問い合わせCTA */
+  .contact-cta__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  /* 下層ページ */
+  .about-story,
+  .business-detail__grid,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .business-detail--reverse .business-detail__media {
+    order: 0;
+  }
+
+  .about-pillars,
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .flow-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .site-footer__main {
+    flex-direction: column;
+    gap: 32px;
+  }
+}
+
+/* タブレット縦・スマートフォン（〜768px） */
+@media (max-width: 768px) {
+  :root {
+    --header-height: 64px;
+    --container-padding: 18px;
+  }
+
+  .site-logo__mark {
+    width: 32px;
+    height: 32px;
+  }
+
+  .site-logo__name {
+    font-size: 1.0625rem;
+  }
+
+  .site-logo__en {
+    font-size: 0.5625rem;
+  }
+
+  /* ヒーロー（スマホ向けに文字可読性を最優先） */
+  .hero {
+    min-height: auto;
+    display: block;
+    background-color: var(--color-white);
+  }
+
+  .hero__bg {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+  }
+
+  .hero__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 92% center;
+    transform: scale(1.42);
+    transform-origin: 96% 58%;
+  }
+
+  .hero__overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.02) 0%,
+      rgba(255, 255, 255, 0.14) 74%,
+      rgba(255, 255, 255, 0.96) 100%
+    );
+  }
+
+  .hero__inner {
+    padding-top: 20px;
+    padding-bottom: 36px;
+  }
+
+  .hero__content {
+    max-width: none;
+  }
+
+  .hero__sub {
+    font-size: 0.75rem;
+    margin-bottom: 10px;
+  }
+
+  .hero__title {
+    font-size: 1.875rem;
+    line-height: 1.38;
+  }
+
+  .hero__lead {
+    margin-top: 16px;
+    font-size: 0.875rem;
+  }
+
+  .hero__actions {
+    margin-top: 22px;
+  }
+
+  .hero__btn {
+    width: 100%;
+  }
+
+  /* クイックアクセス：縦並び */
+  .quick-access {
+    margin-top: 0;
+    margin-bottom: 16px;
+  }
+
+  .quick-access__bar {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-access__item {
+    padding: 18px 20px;
+    border-radius: 0;
+  }
+
+  .quick-access__item:first-child {
+    border-radius: 7px 7px 0 0;
+  }
+
+  .quick-access__item:last-child {
+    border-radius: 0 0 7px 7px;
+  }
+
+  .quick-access__item:not(:last-child)::after {
+    top: auto;
+    bottom: 0;
+    left: 20px;
+    right: 20px;
+    width: auto;
+    height: 1px;
+  }
+
+  /* 事業紹介：スマホでは縦並び＋緩やかな斜めアクセント */
+  .home-business {
+    padding: 52px 0 60px;
+  }
+
+  .home-business__cards {
+    flex-direction: column;
+    height: auto;
+    gap: 16px;
+  }
+
+  .business-slant-card {
+    flex: none;
+    height: 230px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), 0 100%);
+    border-radius: 4px;
+  }
+
+  .business-slant-card + .business-slant-card {
+    margin-left: 0;
+  }
+
+  .business-slant-card__content {
+    left: 20px;
+    right: 64px;
+    bottom: 24px;
+  }
+
+  .business-slant-card__circle {
+    right: 18px;
+    bottom: 26px;
+  }
+
+  /* 私たちについて：縦並び */
+  .home-about__media {
+    height: 220px;
+  }
+
+  .home-about__img {
+    min-height: 220px;
+  }
+
+  .home-about__body {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .home-about__text-col {
+    padding-right: 0;
+  }
+
+  .home-about__stat-col {
+    padding-left: 0;
+    padding-top: 24px;
+    border-left: none;
+    border-top: 1px solid #DDE3DA;
+  }
+
+  /* 活動・実績：スマホ向け縦並び */
+  .home-projects {
+    padding: 56px 0 52px;
+  }
+
+  .home-projects__gallery {
+    flex-direction: column;
+    height: auto;
+    gap: 14px;
+  }
+
+  .project-slant-photo--first,
+  .project-slant-photo--second {
+    margin-left: 0;
+    height: 210px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), 0 100%);
+    border-radius: 4px;
+  }
+
+  .project-slant-photo__caption {
+    opacity: 1;
+    padding: 24px 16px 14px;
+  }
+
+  /* お知らせ */
+  .home-news {
+    padding: 44px 0 60px;
+  }
+
+  .news-list__link,
+  .news-archive-link {
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding: 15px 4px;
+  }
+
+  .news-list__title {
+    flex: 1 0 100%;
+    width: 100%;
+    order: 2;
+  }
+
+  .news-list__arrow {
+    margin-left: auto;
+    order: 1;
+  }
+
+  /* お問い合わせCTA */
+  .contact-cta {
+    padding: 44px 0;
+  }
+
+  .contact-cta__btn-wrap {
+    width: 100%;
+  }
+
+  .contact-cta__btn-wrap .btn--white {
+    width: 100%;
+  }
+
+  /* 下層ページ */
+  .page-section {
+    padding: 48px 0;
+  }
+
+  .page-hero {
+    padding: 36px 0 32px;
+  }
+
+  .about-pillars,
+  .projects-grid,
+  .business-anchor-nav,
+  .business-detail__sub-grid,
+  .flow-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .about-story__media,
+  .business-detail__media {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), 0 100%);
+  }
+
+  .vision-box {
+    padding: 28px 22px;
+  }
+
+  /* カレンダー：スマホ最適化 */
+  .calendar-cell {
+    min-height: 70px;
+    padding: 4px;
+  }
+
+  .calendar-event-chip {
+    font-size: 0.65rem;
+    padding: 2px 3px;
+  }
+
+  .schedule-card {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 18px;
+  }
+
+  /* 会社情報テーブル */
+  .company-table th,
+  .company-table td {
+    display: block;
+    width: 100%;
+    padding: 14px 16px;
+  }
+
+  .company-table th {
+    border-bottom: none;
+    padding-bottom: 6px;
+  }
+
+  /* フォーム */
+  .contact-form-card {
+    padding: 24px 18px;
+  }
+
+  .confirm-list__row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .site-footer__bottom-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* 極小スマートフォン（375px〜390px） */
+@media (max-width: 400px) {
+  .hero__title {
+    font-size: 1.65rem;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .calendar-controls__btns {
+    width: 100%;
+  }
+
+  .calendar-btn {
+    flex: 1;
+    padding: 8px 6px;
+    font-size: 0.8125rem;
+    text-align: center;
+  }
+}
+
+/* Official supplied logo and final refinements */
+.site-logo .official-logo{width:clamp(160px,19vw,250px);height:auto;display:block;}
+.site-footer__logo .official-logo{width:220px;max-width:100%;height:auto;background:white;padding:8px;border-radius:3px;}
+[data-company-map]{min-height:0;padding:30px;display:grid;place-items:center;}
+[data-contact-config-notice] a,.notice-box a{text-decoration:underline;}
+@media(max-width:480px){.site-logo .official-logo{width:175px;max-width:65vw;}}
+[hidden]{display:none!important;}

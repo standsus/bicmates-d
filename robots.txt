@@ -1,0 +1,9 @@
+# テスト・公開前設定（検索エンジンへの登録を防止）
+# 正式公開時は「Disallow: /」を削除し、「Allow: /」および本番ドメインのSitemap URLへ更新してください。
+User-agent: *
+Disallow: /
+
+# 正式公開時の設定例：
+# User-agent: *
+# Allow: /
+# Sitemap: https://example.com/sitemap.xml
